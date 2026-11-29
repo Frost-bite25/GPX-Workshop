@@ -2,6 +2,7 @@
 
 Bump `VERSION` in build.py with every change to the core app, and add a line here.
 
+- **Version 15.1** (29 Nov 2026): installed iPhone app: when iOS reports the short window (it leaves a strip at the bottom the app can't draw in), the extra home-bar padding under the stats is dropped, so the black bar at the bottom is about a third smaller.
 - **Version 15** (29 Nov 2026): new logo — "GP" with the X drawn as two routes crossing (purple route with green start and red finish over a teal trail); new home-screen, tab and lock-screen icons and matching top-bar lettering.
 - **Version 14.13** (26 Nov 2026): shared links get a My location button — blue dot with accuracy ring that keeps updating, and how far you are from the nearest track; works without signal.
 - **Version 14.12** (22 Nov 2026): installed iPad app: header buttons start below iOS's top blur, so they are sharp (iPhone unchanged).

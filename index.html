@@ -383,6 +383,7 @@ html.guest #btnSync { border-color: #ffd400; }
   #ctl3d { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 46%; border-radius: 14px 14px 0 0; border-bottom: 0; }
   /* Profile: smaller numbers and chart, clear of the iPhone home bar */
   #prof { padding-bottom: env(safe-area-inset-bottom); }
+  html.vshort #prof { padding-bottom: 0; }
   #stats { gap: 12px; padding: 4px 8px; }
   #stats .st b { font-size: 1rem; }
   #stats .ttl { max-width: 120px; }
@@ -398,7 +399,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15, built 29 Nov 2026">v15</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.1, built 29 Nov 2026">v15.1</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -441,7 +442,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 15 · 29 Nov 2026</span>
+      <span id="verNote">GPX Workshop version 15.1 · 29 Nov 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -490,7 +491,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '15';
+const APP_VERSION = '15.1';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -3083,7 +3084,8 @@ const App = {
   standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; },
   ios() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); },
   // iOS bug: an installed app filling the screen can be told its window is shorter than the screen by exactly the
-  // status-bar height, so the page stops short of the bottom. Detect that exact case and stretch by the missing amount.
+  // status-bar height, so the page stops short of the bottom. That strip can't be drawn into, and it already covers
+  // the home-bar area, so when this case is detected the extra bottom padding is dropped (html.vshort).
   viewportGap(top, sw, sh, iw, ih) {
     const long = Math.max(sw, sh), short = Math.min(sw, sh), land = iw > ih, fullW = land ? long : short, fullH = land ? short : long, miss = fullH - ih;
     return Math.abs(iw - fullW) <= 1 && miss > 0 && top > 0 && Math.abs(miss - top) <= 2 ? miss : 0;
@@ -3095,9 +3097,11 @@ const App = {
       const top = parseFloat(getComputedStyle(pr).paddingTop) || 0; pr.remove();
       gap = this.viewportGap(top, screen.width, screen.height, innerWidth, innerHeight);
     }
-    document.documentElement.style.setProperty('--vfix', gap + 'px');
+    document.documentElement.classList.toggle('vshort', gap > 0);
   },
   init() {
+    this.fixViewport(); const fv = () => setTimeout(() => this.fixViewport(), 250);
+    window.addEventListener('resize', fv); window.addEventListener('orientationchange', fv);
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault(); this.prompt = e;
