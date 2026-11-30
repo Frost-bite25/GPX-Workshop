@@ -2,6 +2,7 @@
 
 Bump `VERSION` in build.py with every change to the core app, and add a line here.
 
+- **Version 15.2** (30 Nov 2026): SYNC — deleted tracks stay deleted. Every delete is now kept on a list in GitHub (config/deleted.json, kept for 400 days), so a device that still holds an old copy drops it instead of uploading it again. Fixes tracks coming back after: emptying Recently deleted before sync ran, deleting a track with no points, a device whose sync notes were lost, or another device (or Safari vs the installed app) syncing after the Recently deleted copy was gone. Restoring or undoing still brings a track back everywhere; a track edited after it was deleted elsewhere is kept. Automatic sync: changes go up about 3 s after you make them and straight away when you switch away from the app; other devices' changes are fetched when you return to the app and every 2 minutes while it's open.
 - **Version 15.1** (29 Nov 2026): installed iPhone app: when iOS reports the short window (it leaves a strip at the bottom the app can't draw in), the extra home-bar padding under the stats is dropped, so the black bar at the bottom is about a third smaller.
 - **Version 15** (29 Nov 2026): new logo — "GP" with the X drawn as two routes crossing (purple route with green start and red finish over a teal trail); new home-screen, tab and lock-screen icons and matching top-bar lettering.
 - **Version 14.13** (26 Nov 2026): shared links get a My location button — blue dot with accuracy ring that keeps updating, and how far you are from the nearest track; works without signal.
