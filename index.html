@@ -399,7 +399,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.2, built 29 Nov 2026">v15.2</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.3, built 7 Dec 2026">v15.3</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -442,7 +442,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 15.2 · 29 Nov 2026</span>
+      <span id="verNote">GPX Workshop version 15.3 · 7 Dec 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -491,7 +491,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '15.2';
+const APP_VERSION = '15.3';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -839,6 +839,8 @@ const OTM = 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png';
 const BASES = [
   { id: 'sat', name: 'Satellite', url: ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', max: 19, attr: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' },
   { id: 'ngi', name: 'Aerial photos, South Africa (NGI, 25–50 cm)', url: 'https://aerial.openstreetmap.org.za/ngi-aerial/{z}/{x}/{y}.jpg', max: 20, attr: 'Aerial imagery &copy; CD:NGI South Africa' },
+  { id: 'ngi50', name: 'Topo 1:50 000, South Africa (NGI)', url: 'https://htonl.dev.openstreetmap.org/ngi-tiles/tiles/50k/{z}/{x}/{y}.png', tms: true, max: 15, attr: 'Topo map State Copyright &copy; Chief Directorate: National Geo-spatial Information, tiles via OpenStreetMap' },
+  { id: 'ngi250', name: 'Topo 1:250 000, South Africa (NGI)', url: 'https://htonl.dev.openstreetmap.org/ngi-tiles/tiles/250k/{z}/{x}/{y}.png', tms: true, max: 12, attr: 'Topo map State Copyright &copy; Chief Directorate: National Geo-spatial Information, tiles via OpenStreetMap' },
   { id: 'otm', name: 'Topo with contours (OpenTopoMap)', url: OTM, max: 17, attr: 'Map data &copy; OpenStreetMap contributors, SRTM | Style &copy; OpenTopoMap (CC-BY-SA)' },
   { id: 'esritopo', name: 'Topo (Esri)', url: ESRI + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', max: 19, attr: '&copy; Esri and contributors' },
   { id: 'cyclosm', name: 'Tracks and contours (CyclOSM)', url: 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', max: 20, attr: '&copy; OpenStreetMap contributors | Style: CyclOSM' },
@@ -898,7 +900,7 @@ function allBases() { return BASES.concat(keyedLayers(), customLayers('base').ma
 function setBase(id) {
   const b = allBases().find(x => x.id === id) || BASES[0];
   if (baseLayer) baseLayer.remove();
-  baseLayer = L.tileLayer(b.url, { maxNativeZoom: b.max, maxZoom: 21, subdomains: b.sub || 'abc', attribution: b.attr, detectRetina: false }).addTo(map);
+  baseLayer = L.tileLayer(b.url, { tms: !!b.tms, maxNativeZoom: b.max, maxZoom: 21, subdomains: b.sub || 'abc', attribution: b.attr, detectRetina: false }).addTo(map);
   baseLayer.bringToBack(); if (id === b.id || !S.set.base) S.set.base = b.id; saveSettings();
 }
 // Your own layers added as overlays, drawn above the base map at their own opacity.
@@ -2386,6 +2388,7 @@ function gpxViewerMain(D) {
   const BASES = [
     { id: 'sat', name: 'Satellite', url: ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', max: 19, attr: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' },
     { id: 'otm', name: 'Topo with contours', url: OTM, max: 17, attr: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)' },
+    { id: 'ngi50', name: 'Topo 1:50 000 (NGI, South Africa)', url: 'https://htonl.dev.openstreetmap.org/ngi-tiles/tiles/50k/{z}/{x}/{y}.png', tms: true, max: 15, attr: 'Topo map State Copyright &copy; Chief Directorate: National Geo-spatial Information, tiles via OpenStreetMap' },
     { id: 'hot', name: 'Humanitarian', url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', max: 20, attr: '&copy; OpenStreetMap contributors | HOT, OSM France' },
     { id: 'esritopo', name: 'Topo (Esri)', url: ESRI + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', max: 19, attr: '&copy; Esri and contributors' },
     { id: 'osm', name: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', max: 19, attr: '&copy; OpenStreetMap contributors' }
@@ -2394,7 +2397,7 @@ function gpxViewerMain(D) {
   L.control.zoom({ position: 'bottomright' }).addTo(map); L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
   map.createPane('blend').style.zIndex = 250; map.getPane('blend').style.mixBlendMode = 'multiply';
   let baseLayer = null, contours = null, offCap = null;
-  const setBase = id => { const b = BASES.find(x => x.id === id) || BASES[0]; if (baseLayer) baseLayer.remove(); baseLayer = L.tileLayer(b.url, { maxNativeZoom: offCap && offCap.bases.includes(b.id) ? Math.min(b.max, offCap.maxZ) : b.max, maxZoom: 20, attribution: b.attr }).addTo(map); baseLayer.bringToBack(); };
+  const setBase = id => { const b = BASES.find(x => x.id === id) || BASES[0]; if (baseLayer) baseLayer.remove(); baseLayer = L.tileLayer(b.url, { tms: !!b.tms, maxNativeZoom: offCap && offCap.bases.includes(b.id) ? Math.min(b.max, offCap.maxZ) : b.max, maxZoom: 20, attribution: b.attr }).addTo(map); baseLayer.bringToBack(); };
   const sel = $('base'); BASES.forEach(b => sel.append(new Option(b.name, b.id))); sel.onchange = () => setBase(sel.value); setBase('sat');
   $('cont').onchange = e => { if (contours) { contours.remove(); contours = null; } if (e.target.checked) contours = L.tileLayer(OTM, { pane: 'blend', maxNativeZoom: 17, maxZoom: 20, opacity: 0.7 }).addTo(map); };
 
