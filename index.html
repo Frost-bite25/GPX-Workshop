@@ -186,6 +186,9 @@ h1 .xmark { display: inline-block; height: .74em; width: .74em; margin: 0 .04em 
 .grow .gtxt span { font-size: .8rem; color: var(--muted); }
 .grow .gtxt .warn { color: #ffb020; }
 .grow button { flex: none; }
+.sharesum { margin: 0; font-weight: 600; }
+.sharenames summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+.sharenames ol { max-height: 180px; overflow: auto; margin: 6px 0 0; padding-left: 2.2em; font-size: .85rem; color: var(--muted); }
 #sharep { right: 8px; top: 8px; width: 340px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 8px; z-index: 950; }
 .newlink { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--accent); border-radius: 8px; }
 .sharerow { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -399,7 +402,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.4, built 8 Dec 2026">v15.4</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.5, built 8 Dec 2026">v15.5</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -442,7 +445,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 15.4 · 8 Dec 2026</span>
+      <span id="verNote">GPX Workshop version 15.5 · 8 Dec 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -491,7 +494,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '15.4';
+const APP_VERSION = '15.5';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -2746,10 +2749,16 @@ body.nograph #prof { display: none; }
 @media (max-width: 600px) { #prof { height: 100px; } h1 { flex-basis: 100%; } .ctl { width: 100%; } .ctl select { flex: 1 1 110px; min-width: 0; } }
 #gone { display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); } #gone b { display: block; color: var(--ink); font-size: 1.3rem; margin-bottom: 6px; }
 `;
-function viewerTitle(files) { return files.length === 1 ? files[0].name : (files[0].folder && files.every(f => f.folder === files[0].folder) ? files[0].folder : files.length + ' tracks'); }
+// Suggested name for a share: the track's name, or the deepest folder all the tracks are in, or "N tracks".
+function viewerTitle(files) {
+  if (files.length === 1) return files[0].name;
+  let common = (files[0].folder || '').split('/').filter(Boolean);
+  for (const f of files) { const p = (f.folder || '').split('/'); let i = 0; while (i < common.length && p[i] === common[i]) i++; common = common.slice(0, i); }
+  return common.length ? common[common.length - 1] : files.length + ' tracks';
+}
 function viewerData(files, opts) {
   opts = opts || {};
-  return { title: viewerTitle(files), made: new Date().toISOString().slice(0, 10), expires: opts.expires || null, allowDownload: opts.allowDownload !== false, graph: opts.graph !== false, files: files.map(f => ({
+  return { title: (opts.title || '').trim() || viewerTitle(files), made: new Date().toISOString().slice(0, 10), expires: opts.expires || null, allowDownload: opts.allowDownload !== false, graph: opts.graph !== false, files: files.map(f => ({
     name: f.name, color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#ff2d55', width: f.width || 4,
     segs: f.segs.filter(s => s.pts.length).map(s => s.pts.map(p => [+p[0].toFixed(6), +p[1].toFixed(6), p[2] == null ? null : +p[2].toFixed(1)])),
     wpts: f.wpts.map(w => ({ lat: +w.lat.toFixed(6), lon: +w.lon.toFixed(6), name: w.name || '', desc: w.desc || '' })),
@@ -2765,8 +2774,8 @@ function viewerBody(title, note, short) {
 }
 const fmtDay = ms => new Date(ms).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
 function viewerNote(d) { return 'Shared from GPX Workshop on ' + fmtDay(Date.parse(d.made) || Date.now()) + (d.expires ? '. This link works until ' + fmtDay(d.expires) : '') + '. Needs an internet connection for the map.'; }
-function viewerHtml(files) {
-  const data = viewerData(files), json = JSON.stringify(data).replace(/</g, '\\u003c');
+function viewerHtml(files, title) {
+  const data = viewerData(files, { title }), json = JSON.stringify(data).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${xmlEsc(data.title)}</title>
@@ -2785,10 +2794,10 @@ ${viewerBody(data.title, 'Shared from GPX Workshop on ' + fmtDay(Date.now()) + '
 `;
 }
 
-function saveSharePage(files) {
+function saveSharePage(files, title) {
   files = files.filter(f => f.segs.some(s => s.pts.length) || f.wpts.length);
   if (!files.length) { toast('Select one or more tracks to share.'); return; }
-  const html = viewerHtml(files), name = safeName(files.length === 1 ? files[0].name : (files[0].folder || 'GPX tracks')) + '.html';
+  const html = viewerHtml(files, title), name = safeName((title || '').trim() || viewerTitle(files)) + '.html';
   download(new Blob([html], { type: 'text/html' }), name);
   toast(`Saved ${name} (${Math.max(1, Math.round(html.length / 1024)).toLocaleString()} KB). Anyone can open it in a web browser, without signing in.`);
 }
@@ -2809,8 +2818,8 @@ const Shares = {
     if (status) return 'GitHub returned an error (' + status + '). Try again shortly.';
     return 'No connection to GitHub. Check your internet connection and try again.';
   },
-  async create(files, days, allowDownload, graph) {
-    const expires = days ? Date.now() + days * 864e5 : null, data = viewerData(files, { expires, allowDownload, graph });
+  async create(files, days, allowDownload, graph, title) {
+    const expires = days ? Date.now() + days * 864e5 : null, data = viewerData(files, { expires, allowDownload, graph, title });
     let r; try { r = await fetch('https://api.github.com/gists', { method: 'POST', headers: this.headers(), body: JSON.stringify({ description: 'GPX Workshop shared link: ' + data.title, public: false, files: { [SHARE_FILE]: { content: JSON.stringify(data) } } }) }); }
     catch { throw new Error(this.explain(0)); }
     if (!r.ok) throw new Error(this.explain(r.status));
@@ -2833,26 +2842,33 @@ const Shares = {
     if (navigator.share) { try { await navigator.share({ title: rec.title, text: rec.title + ' (GPX track)', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it into WhatsApp or an email.'); } catch { toast(url); }
   },
-  last: null, opts: { days: 30, download: true, graph: true },
+  last: null, selKey: '', opts: { days: 30, download: true, graph: true, title: '' },
   panel() {
     const p = $('sharep'); if (p.querySelector('input:focus, select:focus')) return;
     p.textContent = ''; const files = selFiles().filter(f => f.segs.some(s => s.pts.length) || f.wpts.length);
     p.append(h('h2', {}, h('span', { class: 'ttl' }, icon('share'), 'Share'), h('button', { text: 'Close', onclick: () => { p.hidden = true; } })));
     if (!files.length) p.append(h('p', { text: 'Select one or more tracks in the library to share them.' }));
     else {
-      p.append(h('p', {}, h('b', { text: files.length === 1 ? files[0].name : files.length + ' tracks' }), files.length > 1 ? ': ' + files.map(f => f.name).join(', ') : ''));
+      // What is being shared: a short summary, with the track names folded away
+      const key = files.map(f => f.id).sort().join(','); if (this.selKey !== key) { this.selKey = key; this.opts.title = ''; }
+      const km = files.reduce((a, f) => a + f.segs.reduce((b, sg) => b + sg.pts.reduce((c, pt, i) => i ? c + dist(sg.pts[i - 1], pt) : 0, 0), 0), 0) / 1000;
+      const folders = [...new Set(files.map(f => f.folder ? fleaf(f.folder) : 'Unfiled'))];
+      const sum = (files.length === 1 ? '1 track' : files.length + ' tracks') + ' · ' + km.toFixed(km < 10 ? 1 : 0) + ' km' + (files.length > 1 ? ' · ' + (folders.length <= 3 ? folders.join(', ') : folders.length + ' folders') : '');
+      p.append(h('p', { class: 'sharesum', text: sum }));
+      if (files.length > 1) p.append(h('details', { class: 'sharenames', open: !!this.namesOpen }, h('summary', { text: 'Show the track names', onclick: e => { this.namesOpen = !e.currentTarget.parentNode.open; } }), h('ol', {}, files.map(f => h('li', { text: f.name })))));
+      const name = h('input', { type: 'text', value: this.opts.title, placeholder: viewerTitle(files), maxlength: 80, oninput: e => { this.opts.title = e.target.value; } });
       const days = h('select', { onchange: e => { this.opts.days = +e.target.value; } }, [[1, '1 day'], [7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'No end date']].map(([v, t]) => h('option', { value: v, selected: this.opts.days === v, text: t })));
       const out = h('p', { class: 'bad' });
       const make = h('button', { class: 'pri', text: 'Create link', disabled: !Sync.on(), onclick: async () => {
         make.disabled = true; out.className = ''; out.textContent = 'Creating link…';
-        try { this.last = await this.create(files, this.opts.days, this.opts.download, this.opts.graph); this.panel(); this.send(this.last); }
+        try { this.last = await this.create(files, this.opts.days, this.opts.download, this.opts.graph, this.opts.title); this.panel(); this.send(this.last); }
         catch (e) { out.className = 'bad'; out.textContent = e.message; make.disabled = false; }
       } });
-      p.append(...[fld('Link stays live for', days),
+      p.append(...[fld('Name people see', name), fld('Link stays live for', days),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: this.opts.download, onchange: e => { this.opts.download = e.target.checked; } }), 'Allow people to download the GPX'),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: this.opts.graph, onchange: e => { this.opts.graph = e.target.checked; } }), 'Show the elevation graph (people can still open it)'),
         Sync.on() ? null : h('p', { text: GUEST ? 'Share links need a login. As a guest you can use Save as file.' : 'Share links need Cloud sync. Sign in under Cloud sync first.' }), out,
-        h('div', { class: 'row' }, make, h('button', { text: 'Save as file', title: 'Save a web page file instead of a link', onclick: () => saveSharePage(files) }))].filter(Boolean));
+        h('div', { class: 'row' }, make, h('button', { text: 'Save as file', title: 'Save a web page file instead of a link', onclick: () => saveSharePage(files, this.opts.title) }))].filter(Boolean));
     }
     if (this.last && this.list().some(x => x.id === this.last.id)) {
       const u = this.url(this.last.id), box = h('input', { type: 'text', value: u, readOnly: true, onfocus: e => e.target.select() });
