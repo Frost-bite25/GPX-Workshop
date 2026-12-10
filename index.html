@@ -328,6 +328,7 @@ html.guest #btnSync { border-color: #ffd400; }
 .leaflet-overlay-blend { mix-blend-mode: multiply; }
 .anc { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #1a1f1c; box-shadow: 0 0 0 1px #fff, 0 1px 4px rgba(0,0,0,.5); }
 .anc.start { border-color: #1d7a45; } .anc.end { border-color: #b3261e; }
+.anc.mid { width: 12px; height: 12px; border-width: 2px; opacity: .75; }
 .wpt { transform: translate(-50%, -100%); display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap; }
 .wpt i { font-style: normal; background: #1a1f1c; color: #fff; border: 2px solid #fff; border-radius: 6px; padding: 0 5px; font: 600 11px/16px var(--body); box-shadow: 0 1px 4px rgba(0,0,0,.5); max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
 .wpt::after { content: ""; width: 2px; height: 8px; background: #fff; box-shadow: 0 0 2px #000; }
@@ -402,7 +403,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.5, built 8 Dec 2026">v15.5</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.7, built 10 Dec 2026">v15.7</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -445,7 +446,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 15.5 · 8 Dec 2026</span>
+      <span id="verNote">GPX Workshop version 15.7 · 10 Dec 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -494,7 +495,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '15.5';
+const APP_VERSION = '15.7';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -1626,14 +1627,48 @@ function ensureAnchors(seg) {
 function renderAnchors() {
   anchorsLayer.clearLayers(); if (S.tool !== 'draw') return;
   const f = activeFile(); if (!f || !f.visible) return; const seg = f.segs[S.seg]; if (!seg || !seg.pts.length) return;
-  const anc = ensureAnchors(seg), b = map.getBounds().pad(0.15); let shown = 0;
+  const anc = ensureAnchors(seg), b = map.getBounds().pad(0.15), si = S.seg; let shown = 0;
   anc.forEach((pi, k) => {
     const p = seg.pts[pi]; if (!p || shown > 300 || !b.contains([p[0], p[1]])) return; shown++;
-    const cls = k === 0 ? ' start' : k === anc.length - 1 ? ' end' : '';
+    const cls = k === 0 ? ' start' : k === anc.length - 1 ? ' end' : '', ref = [p[0], p[1]];
     const m = L.marker([p[0], p[1]], { draggable: true, zIndexOffset: 1000, bubblingMouseEvents: false, icon: L.divIcon({ className: '', iconSize: [16, 16], iconAnchor: [8, 8], html: `<div class="anc${cls}"></div>` }) });
-    m.on('dragend', () => { const ll = m.getLatLng(); enqueue(() => moveAnchor(f.id, S.seg, k, ll)); });
+    m.on('dragend', () => { const ll = m.getLatLng(); enqueue(() => moveAnchor(f.id, si, ancNow(f.id, si, ref, k), ll)); });
     m.on('click', () => anchorMenu(f, k, m));
     m.addTo(anchorsLayer);
+  });
+  // small dots halfway between points: drag one (or click it) to add a point there
+  if (anc.length < 2 || shown > 200) return;
+  for (let k = 0; k < anc.length - 1; k++) {
+    const i0 = anc[k], i1 = anc[k + 1], A = seg.pts[i0], B = seg.pts[i1]; if (!A || !B) continue;
+    let mi = -1, half = 0, acc = 0; for (let i = i0 + 1; i <= i1; i++) half += dist(seg.pts[i - 1], seg.pts[i]); half /= 2;
+    for (let i = i0 + 1; i < i1; i++) { acc += dist(seg.pts[i - 1], seg.pts[i]); if (acc >= half) { mi = i; break; } }
+    const M = mi > 0 ? seg.pts[mi] : [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+    if (!b.contains([M[0], M[1]]) || map.latLngToContainerPoint([A[0], A[1]]).distanceTo(map.latLngToContainerPoint([B[0], B[1]])) < 40) continue;
+    const refA = [A[0], A[1]], refB = [B[0], B[1]];
+    const g = L.marker([M[0], M[1]], { draggable: true, zIndexOffset: 900, bubblingMouseEvents: false, title: 'Drag to add a point here', icon: L.divIcon({ className: '', iconSize: [12, 12], iconAnchor: [6, 6], html: '<div class="anc mid"></div>' }) });
+    g.on('dragend', () => { const ll = g.getLatLng(); enqueue(() => insertAnchor(f.id, si, refA, refB, k, ll, -1)); });
+    g.on('click', () => enqueue(() => insertAnchor(f.id, si, refA, refB, k, L.latLng(M[0], M[1]), mi)));
+    g.addTo(anchorsLayer);
+  }
+}
+// Which point an edit means, worked out when the edit runs (earlier queued edits may have shifted the list).
+function ancNow(fid, si, ref, hint) {
+  const f = fileById(fid), seg = f && f.segs[si]; if (!seg) return -1; const a = ensureAnchors(seg); let best = -1, bd = Infinity;
+  a.forEach((pi, k) => { const p = seg.pts[pi]; if (p && p[0] === ref[0] && p[1] === ref[1] && Math.abs(k - hint) < bd) { bd = Math.abs(k - hint); best = k; } });
+  return best;
+}
+// Add a point between points k and k+1: at index mi on the existing line (a click), or routed to ll (a drag)
+async function insertAnchor(fid, si, refA, refB, hint, ll, mi) {
+  const k = ancNow(fid, si, refA, hint), f = fileById(fid), seg = f && f.segs[si]; if (k < 0 || !seg) return;
+  const a = ensureAnchors(seg).slice(), n0 = seg.pts.length, i0 = a[k], i1 = a[k + 1];
+  if (i1 == null || seg.pts[i1][0] !== refB[0] || seg.pts[i1][1] !== refB[1]) return;
+  if (mi > i0 && mi < i1) { op('Add point', [fid], () => { seg.anc = a.slice(0, k + 1).concat([mi], a.slice(k + 1)); }); return; }
+  const P = [ll.lat, ll.lng, null, null], left = await route(seg.pts[i0], P), right = await route(left[left.length - 1], seg.pts[i1]);
+  const g = fileById(fid); if (!g || !g.segs[si] || g.segs[si].pts.length !== n0) return;
+  op('Add point', [fid], () => {
+    const s = g.segs[si], mid = left.concat(right), delta = mid.length - (i1 - i0);   // mid replaces pts i0+1 … i1 and ends on point i1
+    s.pts = s.pts.slice(0, i0 + 1).concat(mid, s.pts.slice(i1 + 1));
+    s.anc = a.slice(0, k + 1).concat([i0 + left.length], a.slice(k + 1).map(x => x + delta));
   });
 }
 function drawTarget() { const f = activeFile(); if (!f) return null; if (!f.segs.length) f.segs.push(mkSeg('', [])); if (S.seg >= f.segs.length) S.seg = f.segs.length - 1; return { f, seg: f.segs[S.seg] }; }
@@ -1644,7 +1679,7 @@ async function appendPoint(ll) {
   op('Add point', [f.id], () => { const s = g.segs[si]; ensureAnchors(s); s.pts = s.pts.concat(add); s.anc.push(s.pts.length - 1); if (n0 === 0) s.anc = [0]; });
 }
 async function moveAnchor(fid, si, k, ll) {
-  const f = fileById(fid), seg = f && f.segs[si]; if (!seg) return; const a = ensureAnchors(seg).slice(), n0 = seg.pts.length;
+  const f = fileById(fid), seg = f && f.segs[si]; if (!seg || k < 0) return; const a = ensureAnchors(seg).slice(), n0 = seg.pts.length;
   const prev = k > 0 ? a[k - 1] : null, next = k < a.length - 1 ? a[k + 1] : null, P = [ll.lat, ll.lng, null, null];
   const left = prev !== null ? await route(seg.pts[prev], P) : [P];
   const at = left[left.length - 1], right = next !== null ? await route(at, seg.pts[next]) : [];
@@ -1657,7 +1692,7 @@ async function moveAnchor(fid, si, k, ll) {
   });
 }
 async function deleteAnchor(fid, si, k) {
-  const f = fileById(fid), seg = f && f.segs[si]; if (!seg) return; const a = ensureAnchors(seg).slice(), n0 = seg.pts.length;
+  const f = fileById(fid), seg = f && f.segs[si]; if (!seg || k < 0) return; const a = ensureAnchors(seg).slice(), n0 = seg.pts.length;
   if (a.length <= 1) { op('Delete point', [fid], () => { seg.pts = []; seg.anc = []; }); return; }
   let mid = null; if (k > 0 && k < a.length - 1) mid = await route(seg.pts[a[k - 1]], seg.pts[a[k + 1]]);
   const g = fileById(fid); if (!g || !g.segs[si] || g.segs[si].pts.length !== n0) return;
@@ -1671,7 +1706,8 @@ async function deleteAnchor(fid, si, k) {
 function anchorMenu(f, k, marker) {
   const seg = f.segs[S.seg], pi = seg.anc[k], si = S.seg, box = h('div', { style: 'display:grid;gap:4px;min-width:170px' });
   const item = (label, fn) => box.append(h('button', { text: label, onclick: () => { map.closePopup(); fn(); } }));
-  item('Delete this point', () => enqueue(() => deleteAnchor(f.id, si, k)));
+  const ref = [seg.pts[pi][0], seg.pts[pi][1]];
+  item('Delete this point', () => enqueue(() => deleteAnchor(f.id, si, ancNow(f.id, si, ref, k))));
   if (pi > 0 && pi < seg.pts.length - 1) {
     item('Split the track here', () => splitAt(f, si, pi, S.set.splitMode));
     item('Delete everything before', () => op('Trim start', [f.id], () => { seg.pts = seg.pts.slice(pi); delete seg.anc; }));
@@ -1774,9 +1810,7 @@ const Tools = {
     if (S.tool === 'draw' && f.id !== S.active && activeFile()) { this.onMapClick(e); return; }   // drawing over another track adds a point here
     if (S.tool === 'draw' && f.id === S.active) {
       if (si !== S.seg) { S.seg = si; this.refresh(); return; }
-      const seg = f.segs[si], a = ensureAnchors(seg), i = nearestIdx(seg.pts, e.latlng.lat, e.latlng.lng).i;
-      if (!a.includes(i)) { a.push(i); a.sort((x, y) => x - y); DB.put(f); renderAnchors(); }
-      return;
+      this.onMapClick(e); return;   // clicking your own line extends the route to there (for doubling back)
     }
     const multi = e.originalEvent && (e.originalEvent.shiftKey || e.originalEvent.ctrlKey || e.originalEvent.metaKey);
     if (multi) select([f.id], { add: true, toggle: true }); else { if (f.segs.length > 1) UI.openSegs.add(f.id); select([f.id], { active: f.id }); pickSeg(f, si); }
@@ -1809,7 +1843,7 @@ Tools.panels.draw = function (p) {
   if (S.set.routing) p.append(fld('Route along', h('select', { onchange: e => { S.set.profile = e.target.value; saveSettings(); } }, PROFILES.map(o => h('option', { value: o.id, selected: S.set.profile === o.id, text: o.name })))));
   if (!f) { p.append(h('p', { text: 'Click the map to start a new route, or select a track to reshape it.' })); return; }
   const seg = f.segs[S.seg], n = seg ? seg.pts.length : 0;
-  p.append(h('p', { text: n ? 'Click the map to extend the route. Drag a white dot to reshape it. Click the line to add a dot, or a dot for more options.' : 'Click the map to place the first point.' }));
+  p.append(h('p', { text: n ? 'Click the map to extend the route, also on your own line to double back. Drag a white dot to reshape it; drag a small dot to add a point there. Click a white dot for more options.' : 'Click the map to place the first point.' }));
   if (f.segs.length > 1) p.append(h('p', { text: `Editing segment ${S.seg + 1} of ${f.segs.length}. Click another segment to edit it.` }));
   const last = () => { const s = f.segs[S.seg]; return s && s.pts.length ? ensureAnchors(s).length - 1 : -1; };
   p.append(h('div', { class: 'row' },
@@ -2064,6 +2098,8 @@ const Sync = {
   // A track was deleted on another device: move the local copy to Recently deleted.
   dropLocal(f) { Trash.add(cloneFile(f), true); S.files = S.files.filter(x => x.id !== f.id); touched([f.id], 'vis'); },
 
+  // Remember a synced version, plus the last few versions this device saw, so a lagging file list is recognised.
+  mark(id, sha, mod) { const o = this.state.files[id]; const hist = o ? [o.sha].concat(o.hist || []).filter(x => x && x !== sha).slice(0, 8) : []; this.state.files[id] = { sha, mod, hist }; },
   poke() { if (!this.on() || this.internal) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.run(false), 3000); this.ui(); },   // a change syncs about 3 s later
   flush() { if (this.on() && this.timer && !this.busy) { clearTimeout(this.timer); this.timer = 0; this.run(false); } },   // app is being closed or switched away: send changes now
 
@@ -2089,21 +2125,27 @@ const Sync = {
           else { if (r) await this.del(tp(f.id), r, 'Delete track'); delete st.files[f.id]; this.dropLocal(f); n.gone++; this.saveState(); continue; }   // deleted on another device
         }
         if (r) {
-          const lc = !s || s.mod !== f.modified, rc = !s || s.sha !== r;
+          // GitHub's file list can lag a few seconds behind an upload. A version this device wrote itself is never "a change from elsewhere".
+          const stale = !!s && s.sha !== r && (s.hist || []).includes(r);
+          const lc = !s || s.mod !== f.modified, rc = !s || (s.sha !== r && !stale);
           if (!lc && !rc) continue;
-          if (lc && !rc) { st.files[f.id] = { sha: await this.put(tp(f.id), this.ser(f), r, 'Update ' + f.name), mod: f.modified }; n.up++; }
+          if (lc && !rc) { const mod = f.modified, body = this.ser(f); this.mark(f.id, await this.put(tp(f.id), body, stale ? s.sha : r, 'Update ' + f.name), mod); n.up++; }
           else {
             const g = await this.get(tp(f.id));
-            if (!lc || this.same(g, f)) { if (lc) g.modified = f.modified; else n.down++; await this.adopt(g, f.visible); st.files[f.id] = { sha: r, mod: g.modified }; }
+            if (!lc || this.same(g, f)) { if (lc) g.modified = f.modified; else n.down++; await this.adopt(g, f.visible); this.mark(f.id, r, g.modified); }
             else {   // changed here and on another device: keep both
               const copy = cloneFile(f); copy.id = uid(); copy.name = f.name + ' (conflict copy)'; copy.modified = Date.now();
-              st.files[copy.id] = { sha: await this.put(tp(copy.id), this.ser(copy), null, 'Add ' + copy.name), mod: copy.modified };
-              await this.adopt(copy, f.visible); await this.adopt(g, f.visible); st.files[f.id] = { sha: r, mod: g.modified }; n.conflict++;
+              this.mark(copy.id, await this.put(tp(copy.id), this.ser(copy), null, 'Add ' + copy.name), copy.modified);
+              await this.adopt(copy, f.visible); await this.adopt(g, f.visible); this.mark(f.id, r, g.modified); n.conflict++;
             }
           }
         } else if (s && s.mod === f.modified && R.trash[f.id]) { delete st.files[f.id]; this.dropLocal(f); n.gone++; }   // deleted on another device (it is in GitHub's Recently deleted)
         else {                                                                                                // new here, or edited here after a delete elsewhere
-          st.files[f.id] = { sha: await this.put(tp(f.id), this.ser(f), null, 'Add ' + f.name), mod: f.modified }; n.up++;
+          if (s && s.mod === f.modified) continue;   // uploaded already; GitHub's list just hasn't caught up yet
+          const mod = f.modified, body = this.ser(f); let sha;
+          try { sha = await this.put(tp(f.id), body, s ? s.sha : null, (s ? 'Update ' : 'Add ') + f.name); }
+          catch (e) { if (!s || ![404, 409, 422].includes(e.status)) throw e; sha = await this.put(tp(f.id), body, null, 'Add ' + f.name); }
+          this.mark(f.id, sha, mod); n.up++;
         }
         this.saveState();
       }
@@ -2113,10 +2155,10 @@ const Sync = {
         if (dt) {   // deleted on some device: remove it from GitHub, unless someone edited it after the delete
           const g = !s || s.sha !== R.tracks[id] ? await this.get(tp(id)) : null;
           if (!g || (g.modified || 0) <= dt) { await this.del(tp(id), R.tracks[id], 'Delete track'); delete st.files[id]; this.saveState(); continue; }
-          Gone.mark(id, false); Trash.remove(id); await this.adopt(g, true); st.files[id] = { sha: R.tracks[id], mod: g.modified }; n.down++; this.saveState(); continue;
+          Gone.mark(id, false); Trash.remove(id); await this.adopt(g, true); this.mark(id, R.tracks[id], g.modified); n.down++; this.saveState(); continue;
         }
         if (s && s.sha === R.tracks[id] && S.trash.some(t => t.id === id)) { await this.del(tp(id), R.tracks[id], 'Delete track'); delete st.files[id]; }   // deleted here (it is in this device's Recently deleted)
-        else { const g = await this.get(tp(id)); this.msg = 'Downloading ' + g.name + '…'; this.ui(); Trash.remove(id); await this.adopt(g, true); st.files[id] = { sha: R.tracks[id], mod: g.modified }; n.down++; }
+        else { const g = await this.get(tp(id)); this.msg = 'Downloading ' + g.name + '…'; this.ui(); Trash.remove(id); await this.adopt(g, true); this.mark(id, R.tracks[id], g.modified); n.down++; }
         this.saveState();
       }
       for (const id of Object.keys(st.files)) if (!fileById(id) && !R.tracks[id]) delete st.files[id];
@@ -2149,6 +2191,7 @@ const Sync = {
       this.internal = false; this.busy = false; this.saveState(); refreshUI(); this.ui();
       if (this.on() && !this.err) setTimeout(() => Shares.cleanup(), 0);
       if (this.pending) { this.pending = false; clearTimeout(this.timer); this.timer = setTimeout(() => this.run(false), 20000); }
+      else if (this.on() && !this.err && S.files.some(f => { const x = this.state.files[f.id]; return !x || x.mod !== f.modified; })) { clearTimeout(this.timer); this.timer = setTimeout(() => this.run(false), 3000); }   // edits made while this sync ran
     }
   },
 
