@@ -177,7 +177,7 @@ h1 .xmark { display: inline-block; height: .74em; width: .74em; margin: 0 .04em 
 #rail .sep { height: 8px; flex: none; }
 .float { position: absolute; z-index: 900; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.28); max-height: calc(100% - 16px); overflow-y: auto; }
 #panel { right: 8px; top: 8px; width: 300px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 10px; }
-#garminp { right: 8px; top: 8px; width: 360px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 8px; z-index: 950; }
+#garminp, #earthp { right: 8px; top: 8px; width: 360px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 8px; z-index: 950; }
 .gsteps { color: var(--muted); font-size: .88rem; margin: 0; padding-left: 20px; display: grid; gap: 3px; }
 .grow { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 .grow .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -378,11 +378,11 @@ html.guest #btnSync { border-color: #ffd400; }
   #map .leaflet-control-attribution { font-size: 9px; max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #profTab { bottom: 60px; left: 8px; transform: none; }
   #toast { bottom: 96px; }
-  #mapwrap:has(#panel:not([hidden]), #layers:not([hidden]), #syncp:not([hidden]), #sharep:not([hidden]), #garminp:not([hidden])) #toast { bottom: auto; top: 10px; } #status { bottom: 92px; right: 8px; }
+  #mapwrap:has(#panel:not([hidden]), #layers:not([hidden]), #syncp:not([hidden]), #sharep:not([hidden]), #garminp:not([hidden]), #earthp:not([hidden])) #toast { bottom: auto; top: 10px; } #status { bottom: 92px; right: 8px; }
   /* Panels slide up from the bottom, full width */
-  #panel, #layers, #syncp, #sharep, #garminp { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; border-radius: 14px 14px 0 0; border-bottom: 0; }
-  #panel { max-height: 48%; } #layers, #syncp, #sharep, #garminp { max-height: 78%; }
-  #panel::before, #layers::before, #syncp::before, #sharep::before, #garminp::before, #ctl3d::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 2px; }
+  #panel, #layers, #syncp, #sharep, #garminp, #earthp { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; border-radius: 14px 14px 0 0; border-bottom: 0; }
+  #panel { max-height: 48%; } #layers, #syncp, #sharep, #garminp, #earthp { max-height: 78%; }
+  #panel::before, #layers::before, #syncp::before, #sharep::before, #garminp::before, #earthp::before, #ctl3d::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 2px; }
   #expmenu { left: 8px !important; right: 8px; width: auto; }
   #ctl3d { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 46%; border-radius: 14px 14px 0 0; border-bottom: 0; }
   /* Profile: smaller numbers and chart, clear of the iPhone home bar */
@@ -403,7 +403,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.7, built 10 Dec 2026">v15.7</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.8, built 16 Dec 2026">v15.8</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -446,7 +446,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 15.7 · 10 Dec 2026</span>
+      <span id="verNote">GPX Workshop version 15.8 · 16 Dec 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -466,6 +466,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <section id="sharep" class="float" hidden></section>
     <div id="expmenu" class="float" hidden></div>
     <section id="garminp" class="float" hidden></section>
+    <section id="earthp" class="float" hidden></section>
     <div id="view3d" hidden><div id="map3d"></div><section id="ctl3d" class="float"></section></div>
     <button id="sideTab" class="edgetab" title="Show or hide the library" aria-label="Show or hide the library"></button>
     <button id="profTab" class="edgetab" title="Show or hide the elevation profile" aria-label="Show or hide the elevation profile"></button>
@@ -495,7 +496,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '15.7';
+const APP_VERSION = '15.8';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -2989,13 +2990,30 @@ function toKml(files, docName) {
   });
   out.push('</Document>', '</kml>', ''); return out.join('\n');
 }
-function exportEarth(files, kmz) {
+function exportEarth(files, kmz, open) {
   files = files.filter(f => f.segs.some(s => s.pts.length) || f.wpts.length); if (!files.length) return;
+  // Google Earth on the web can't be handed a file, so: open it at the tracks (in this click, so it isn't blocked), save the file, show how to open it.
+  let win = null;
+  if (open) {
+    const ll = []; files.forEach(f => { f.segs.forEach(sg => sg.pts.forEach(p => ll.push([p[0], p[1]]))); f.wpts.forEach(w => ll.push([w.lat, w.lon])); });
+    const b = L.latLngBounds(ll), c = b.getCenter(), span = Math.max(b.getNorthEast().distanceTo(b.getSouthWest()), 500);
+    win = window.open(`https://earth.google.com/web/@${c.lat.toFixed(5)},${c.lng.toFixed(5)},0a,${Math.round(span * 1.6)}d,35y,0h,0t,0r`, '_blank');
+  }
   const name = files.length === 1 ? files[0].name : (files[0].folder && files.every(f => f.folder === files[0].folder) ? fleaf(files[0].folder) : 'GPX tracks');
   const kml = toKml(files, name), base = safeName(name);
   if (kmz) download(zipFiles([{ name: 'doc.kml', text: kml }]), base + '.kmz');
   else download(new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' }), base + '.kml');
-  toast(`Saved ${base}.${kmz ? 'kmz' : 'kml'}. Open it in Google Earth (on the web: Projects → New project → Import KML file).`);
+  if (open) { earthHelp(base + '.kmz', !win); return; }
+  toast(`Saved ${base}.${kmz ? 'kmz' : 'kml'}. Open it in Google Earth (on the web: File → Open local KML file).`);
+}
+function earthHelp(file, blocked) {
+  const p = $('earthp'); p.textContent = ''; ['sharep', 'layers', 'syncp', 'garminp'].forEach(id => { $(id).hidden = true; }); p.hidden = false;
+  p.append(h('h2', {}, h('span', { class: 'ttl', text: 'Open in Google Earth' }), h('button', { text: 'Close', onclick: () => { p.hidden = true; } })),
+    h('p', { text: blocked ? 'Your browser blocked the new tab. Open Google Earth with the button below.' : 'Google Earth has opened in a new tab, at your tracks.' }),
+    h('ol', { class: 'gsteps' }, h('li', { text: 'In Google Earth, click File (top left), then Open local KML file.' }),
+      h('li', {}, 'Pick ', h('b', { text: file }), ' from your Downloads.')),
+    h('p', { style: 'color:var(--muted);font-size:.85rem;margin:0', text: 'It opens as a local file in that browser. To keep it in your Google Drive, use File → Import file instead.' }),
+    h('a', { class: 'btnlink', href: 'https://earth.google.com/web/', target: '_blank', rel: 'noopener', text: 'Open Google Earth' }));
 }
 
 // ---------- Export menu (GPX / KMZ / KML) ----------
@@ -3005,6 +3023,7 @@ function showExportMenu() {
   const item = (label, sub, fn) => m.append(h('button', { onclick: () => { m.hidden = true; fn(); } }, h('b', { text: label }), h('span', { text: sub })));
   item('Send to Garmin Connect', 'Phone or iPad: straight into the Garmin Connect app', () => Garmin.open());
   item('GPX', files.length > 1 ? 'One zip with a GPX file per track' : 'For Garmin, apps and other editors', () => exportFiles(files));
+  item('Open in Google Earth', 'Opens Google Earth on the web and saves the file to load', () => exportEarth(files, true, true));
   item('KMZ for Google Earth', 'Tracks, colours and waypoints in one file', () => exportEarth(files, true));
   item('KML', 'Plain KML, for apps that don’t take KMZ', () => exportEarth(files, false));
   const r = $('btnExport').getBoundingClientRect(), w = $('mapwrap').getBoundingClientRect();
