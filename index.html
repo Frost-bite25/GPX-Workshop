@@ -177,7 +177,7 @@ h1 .xmark { display: inline-block; height: .74em; width: .74em; margin: 0 .04em 
 #rail .sep { height: 8px; flex: none; }
 .float { position: absolute; z-index: 900; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.28); max-height: calc(100% - 16px); overflow-y: auto; }
 #panel { right: 8px; top: 8px; width: 300px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 10px; }
-#garminp, #earthp { right: 8px; top: 8px; width: 360px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 8px; z-index: 950; }
+#garminp, #earthp, #offlinep { right: 8px; top: 8px; width: 360px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 8px; z-index: 950; }
 .gsteps { color: var(--muted); font-size: .88rem; margin: 0; padding-left: 20px; display: grid; gap: 3px; }
 .grow { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 .grow .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -189,6 +189,11 @@ h1 .xmark { display: inline-block; height: .74em; width: .74em; margin: 0 .04em 
 .sharesum { margin: 0; font-weight: 600; }
 .sharenames summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
 .sharenames ol { max-height: 180px; overflow: auto; margin: 6px 0 0; padding-left: 2.2em; font-size: .85rem; color: var(--muted); }
+#offlinep { overflow-y: auto; max-height: calc(100% - 16px); }
+#offlinep h3 { margin: 6px 0 0; font-size: .85rem; } .osub { color: var(--muted); font-size: .82rem; margin: 0; } .owarn { color: #e7a13a; font-size: .85rem; margin: 0; } .oerr { color: #ff6b6b; font-size: .85rem; margin: 0; } .ook { color: #4cc38a; font-size: .85rem; margin: 0; }
+.obar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .obar i { display: block; height: 100%; background: var(--acc, #b56cf5); }
+.oarea { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid var(--line); } .oarea b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+label.chk.dis { opacity: .5; }
 .spin path { fill: #e5484d; stroke: #fff; stroke-width: 2; } .spin circle { fill: #fff; } .spin { width: 28px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
 .pinpop { display: grid; gap: 6px; } .pinpop b { font-size: .95rem; } .pinsub { color: var(--muted); font-size: .8rem; } .pinbtns { display: flex; gap: 6px; flex-wrap: wrap; } .pinbtns button { padding: 4px 8px; font-size: .8rem; }
 #sharep { right: 8px; top: 8px; width: 340px; max-width: calc(100% - 16px); padding: 12px; display: grid; gap: 8px; z-index: 950; }
@@ -380,11 +385,11 @@ html.guest #btnSync { border-color: #ffd400; }
   #map .leaflet-control-attribution { font-size: 9px; max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #profTab { bottom: 60px; left: 8px; transform: none; }
   #toast { bottom: 96px; }
-  #mapwrap:has(#panel:not([hidden]), #layers:not([hidden]), #syncp:not([hidden]), #sharep:not([hidden]), #garminp:not([hidden]), #earthp:not([hidden])) #toast { bottom: auto; top: 10px; } #status { bottom: 92px; right: 8px; }
+  #mapwrap:has(#panel:not([hidden]), #layers:not([hidden]), #syncp:not([hidden]), #sharep:not([hidden]), #garminp:not([hidden]), #earthp:not([hidden]), #offlinep:not([hidden])) #toast { bottom: auto; top: 10px; } #status { bottom: 92px; right: 8px; }
   /* Panels slide up from the bottom, full width */
-  #panel, #layers, #syncp, #sharep, #garminp, #earthp { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; border-radius: 14px 14px 0 0; border-bottom: 0; }
-  #panel { max-height: 48%; } #layers, #syncp, #sharep, #garminp, #earthp { max-height: 78%; }
-  #panel::before, #layers::before, #syncp::before, #sharep::before, #garminp::before, #earthp::before, #ctl3d::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 2px; }
+  #panel, #layers, #syncp, #sharep, #garminp, #earthp, #offlinep { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; border-radius: 14px 14px 0 0; border-bottom: 0; }
+  #panel { max-height: 48%; } #layers, #syncp, #sharep, #garminp, #earthp, #offlinep { max-height: 78%; }
+  #panel::before, #layers::before, #syncp::before, #sharep::before, #garminp::before, #earthp::before, #offlinep::before, #ctl3d::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 2px; }
   #expmenu { left: 8px !important; right: 8px; width: auto; }
   #ctl3d { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 46%; border-radius: 14px 14px 0 0; border-bottom: 0; }
   /* Profile: smaller numbers and chart, clear of the iPhone home bar */
@@ -405,7 +410,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 15.9, built 20 Dec 2026">v15.9</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 16, built 27 Dec 2026">v16</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -448,7 +453,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 15.9 · 20 Dec 2026</span>
+      <span id="verNote">GPX Workshop version 16 · 27 Dec 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -469,6 +474,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="expmenu" class="float" hidden></div>
     <section id="garminp" class="float" hidden></section>
     <section id="earthp" class="float" hidden></section>
+    <section id="offlinep" class="float" hidden></section>
     <div id="view3d" hidden><div id="map3d"></div><section id="ctl3d" class="float"></section></div>
     <button id="sideTab" class="edgetab" title="Show or hide the library" aria-label="Show or hide the library"></button>
     <button id="profTab" class="edgetab" title="Show or hide the elevation profile" aria-label="Show or hide the elevation profile"></button>
@@ -498,7 +504,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '15.9';
+const APP_VERSION = '16';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -910,7 +916,8 @@ function allBases() { return BASES.concat(keyedLayers(), customLayers('base').ma
 function setBase(id) {
   const b = allBases().find(x => x.id === id) || BASES[0];
   if (baseLayer) baseLayer.remove();
-  baseLayer = L.tileLayer(b.url, { tms: !!b.tms, maxNativeZoom: b.max, maxZoom: 21, subdomains: b.sub || 'abc', attribution: b.attr, detectRetina: false }).addTo(map);
+  const cap = offlineCap(b);
+  baseLayer = L.tileLayer(b.url, { tms: !!b.tms, maxNativeZoom: cap ? Math.min(b.max, cap) : b.max, maxZoom: 21, subdomains: b.sub || 'abc', attribution: b.attr, detectRetina: false }).addTo(map);
   baseLayer.bringToBack(); if (id === b.id || !S.set.base) S.set.base = b.id; saveSettings();
 }
 // Your own layers added as overlays, drawn above the base map at their own opacity.
@@ -1540,6 +1547,9 @@ function renderLayersPanel() {
       h('label', { class: 'fld' }, h('span', { text: c.name + ' strength' }), h('input', { type: 'range', min: 0.1, max: 1, step: 0.05, value: c.opacity == null ? 0.7 : c.opacity, oninput: e => { c.opacity = +e.target.value; if (overlayLayers[c.id]) overlayLayers[c.id].setOpacity(c.opacity); }, onchange: () => cfgTouched() })));
   }
   p.append(h('label', { class: 'fld' }, h('span', { text: 'Contour strength' }), h('input', { type: 'range', min: 0.2, max: 1, step: 0.05, value: S.set.contourOpacity, oninput: e => { S.set.contourOpacity = +e.target.value; saveSettings(); if (overlayLayers.contours) overlayLayers.contours.eachLayer(l => l.setOpacity(S.set.contourOpacity)); } })));
+  const oa = OfflineMaps.areas;
+  p.append(h('h3', { text: 'Offline maps' }), h('p', { text: oa.length ? `${oa.length} area${oa.length > 1 ? 's' : ''} saved on this device (${OfflineMaps.mb(OfflineMaps.bytes())}). They show automatically when there’s no signal.` : 'Save Satellite or Topo for an area, so the map works with no signal.' }),
+    h('button', { text: oa.length ? 'Offline maps…' : 'Save map for offline…', onclick: () => OfflineMaps.open() }));
   p.append(h('h3', { text: 'Appearance' }),
     h('label', { class: 'chk' }, h('input', { type: 'radio', name: 'theme', checked: S.set.theme !== 'light', onchange: () => setTheme('dark') }), 'Black'),
     h('label', { class: 'chk' }, h('input', { type: 'radio', name: 'theme', checked: S.set.theme === 'light', onchange: () => setTheme('light') }), 'White'));
@@ -3048,6 +3058,133 @@ function exportEarth(files, kmz, open) {
   if (open) { earthHelp(base + '.kmz', !win); return; }
   toast(`Saved ${base}.${kmz ? 'kmz' : 'kml'}. Open it in Google Earth (on the web: File → Open local KML file).`);
 }
+
+// ---------- Offline maps: map pieces for an area, kept on this device ----------
+// The pieces go into the browser's cache; sw.js serves them to the map when there is no signal.
+const OfflineMaps = {
+  KEY: 'gpxw-offline-areas',
+  MAPS: { sat: { name: 'Satellite', kb: 24 }, esritopo: { name: 'Topo (Esri)', kb: 14 } },
+  LEVELS: [{ z: 14, name: 'Normal', note: 'tracks and clearings' }, { z: 15, name: 'High', note: 'single trails' }, { z: 16, name: 'Very high', note: 'closest detail, large' }],
+  areas: (() => { try { return JSON.parse(localStorage.getItem('gpxw-offline-areas') || '[]'); } catch { return []; } })(),
+  choice: { area: 'tracks', bases: ['sat'], z: 15, name: '' }, job: null, frame: null, bounds: null, used: null,
+  store() { try { localStorage.setItem(this.KEY, JSON.stringify(this.areas)); } catch { /* ignore */ } },
+  maxZ(base) { return this.areas.filter(a => a.bases.includes(base)).reduce((m, a) => Math.max(m, a.maxZ), 0); },
+  bytes() { return this.areas.reduce((a, x) => a + (x.bytes || 0), 0); },
+  mb(b) { const m = b / 1048576; return (m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString()) + ' MB'; },
+  url(b, t) { const [z, x, y] = t.split('/'); return BASES.find(q => q.id === b).url.replace('{z}', z).replace('{x}', x).replace('{y}', y); },
+  txy(lat, lon, z) { const n = 2 ** z, r = lat * Math.PI / 180; return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)]; },
+  trackFiles() { return selFiles().filter(f => f.segs.some(sg => sg.pts.length) || f.wpts.length); },
+  // Map pieces to save: a strip about 1.2 km either side of the tracks, or the whole area on screen; plus overview levels from zoom 6.
+  tiles(maxZ) {
+    const out = new Set();
+    if (this.choice.area === 'screen') {
+      const b = this.bounds; if (!b) return [];
+      for (let z = 6; z <= maxZ; z++) { const [x0, y0] = this.txy(b.getNorth(), b.getWest(), z), [x1, y1] = this.txy(b.getSouth(), b.getEast(), z);
+        for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.add(z + '/' + x + '/' + y); if (out.size > 200000) break; }
+      return [...out];
+    }
+    const pts = []; this.trackFiles().forEach(f => { f.segs.forEach(sg => sg.pts.forEach(q => pts.push(q))); f.wpts.forEach(w => pts.push([w.lat, w.lon])); });
+    if (!pts.length) return [];
+    for (let z = 6; z <= maxZ; z++) {
+      const n = 2 ** z, tileM = 40075016 * Math.cos(pts[0][0] * Math.PI / 180) / n, rad = z < 11 ? 1 : Math.max(1, Math.ceil(1200 / tileM)), centres = new Set();
+      for (const q of pts) { const [x, y] = this.txy(q[0], q[1], z); centres.add(x + ',' + y); }
+      for (const c of centres) { const [x, y] = c.split(',').map(Number);
+        for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) { const tx = x + dx, ty = y + dy; if (tx >= 0 && ty >= 0 && tx < n && ty < n) out.add(z + '/' + tx + '/' + ty); } }
+    }
+    return [...out];
+  },
+  estimate() { const n = this.tiles(this.choice.z).length; return { pieces: n * this.choice.bases.length, bytes: this.choice.bases.reduce((a, b) => a + n * this.MAPS[b].kb * 1024, 0) }; },
+  open() {
+    ['sharep', 'layers', 'syncp', 'garminp', 'earthp'].forEach(id => { $(id).hidden = true; });
+    this.bounds = map.getBounds(); if (!this.trackFiles().length) this.choice.area = 'screen';
+    $('offlinep').hidden = false; this.showFrame(); this.render();
+    if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => { this.used = e; this.render(); }).catch(() => {});
+  },
+  close() { $('offlinep').hidden = true; if (this.frame) { this.frame.remove(); this.frame = null; } },
+  showFrame() {
+    if (this.frame) { this.frame.remove(); this.frame = null; }
+    if (this.choice.area === 'screen' && this.bounds) this.frame = L.rectangle(this.bounds.pad(-0.02), { color: '#e5484d', weight: 2, dashArray: '6 6', fill: false, interactive: false }).addTo(map);
+  },
+  async run() {
+    const list = []; for (const b of this.choice.bases) for (const t of this.tiles(this.choice.z)) list.push(this.url(b, t));
+    if (!list.length) return;
+    const f = this.trackFiles(), id = uid(), cache = 'gpxw-area-' + id;
+    const name = this.choice.name.trim() || (this.choice.area === 'tracks' ? (f.length === 1 ? f[0].name : viewerTitle(f)) : 'Map area ' + (this.areas.length + 1));
+    const ll = this.choice.area === 'screen' ? this.bounds : L.latLngBounds(f.flatMap(x => x.segs.flatMap(sg => sg.pts.map(q => [q[0], q[1]])).concat(x.wpts.map(w => [w.lat, w.lon]))));
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch { /* ignore */ }
+    const job = this.job = { done: 0, total: list.length, bytes: 0, failed: 0, stop: false, name }; this.render();
+    let c; try { c = await caches.open(cache); } catch { job.err = 'This browser can’t store maps for offline use.'; this.render(); return; }
+    let i = 0; const draw = () => { if (job.done % 20 === 0 || job.done === job.total) this.render(); };
+    const worker = async () => { while (i < list.length && !job.stop) { const u = list[i++];
+      try { if (!(await caches.match(u))) { const r = await fetch(u, { mode: 'cors' }); if (!r.ok) throw 0; const blob = await r.clone().blob(); await c.put(u, r); job.bytes += blob.size; } }
+      catch (e) { if (e && e.name === 'QuotaExceededError') { job.stop = true; job.err = 'This device ran out of space for saved maps. What was saved so far is kept.'; } else job.failed++; }
+      job.done++; draw(); } };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    if (job.done - job.failed > 0) {
+      this.areas.unshift({ id, name, cache, bounds: [[ll.getSouth(), ll.getWest()], [ll.getNorth(), ll.getEast()]], bases: this.choice.bases.slice(), maxZ: this.choice.z,
+        pieces: job.done - job.failed, bytes: job.bytes, at: Date.now(), partial: job.stop || job.failed > job.total * 0.05 });
+      this.store();
+    } else { try { await caches.delete(cache); } catch { /* ignore */ } }
+    job.finished = true; if (job.failed && !job.err) job.warn = job.failed.toLocaleString() + ' pieces didn’t download (weak signal?). Save again to fill the gaps.';
+    if (navigator.storage && navigator.storage.estimate) try { this.used = await navigator.storage.estimate(); } catch { /* ignore */ }
+    this.render(); renderLayersPanel();
+  },
+  async remove(a) {
+    try { await caches.delete(a.cache); } catch { /* ignore */ }
+    this.areas = this.areas.filter(x => x.id !== a.id); this.store(); this.render(); renderLayersPanel(); toast('Deleted the offline map “' + a.name + '”.');
+  },
+  show(a) { const b = L.latLngBounds(a.bounds); map.fitBounds(b, { padding: [20, 20] }); const r = L.rectangle(b, { color: '#e5484d', weight: 2, dashArray: '6 6', fill: false, interactive: false }).addTo(map); setTimeout(() => r.remove(), 4000); },
+  render() {
+    const p = $('offlinep'); if (p.hidden) return; const keep = p.querySelector('input[type=text]:focus'); if (keep && !this.job) return;
+    p.textContent = ''; const j = this.job, busyNow = j && !j.finished;
+    p.append(h('h2', {}, h('span', { class: 'ttl', text: 'Offline maps' }), h('button', { text: 'Close', onclick: () => this.close() })));
+    p.append(h('p', { class: 'osub', text: 'Saves the map on this device, so it shows with no signal. Best in the installed app, where saved maps are kept safest.' }));
+    if (busyNow) {
+      p.append(h('p', { text: `Saving “${j.name}”: ${j.done.toLocaleString()} of ${j.total.toLocaleString()} pieces (${this.mb(j.bytes)})` }));
+      const bar = h('div', { class: 'obar' }, h('i', { style: 'width:' + (100 * j.done / Math.max(1, j.total)).toFixed(1) + '%' })); p.append(bar);
+      p.append(h('button', { text: 'Stop', onclick: () => { j.stop = true; } }));
+      p.append(h('p', { class: 'osub', text: 'Keep this screen open until it finishes.' })); return;
+    }
+    if (j && j.finished) {
+      p.append(h('p', { class: j.err ? 'oerr' : 'ook', text: j.err || (j.stop ? 'Stopped. ' : 'Saved “' + j.name + '”: ' + this.mb(j.bytes) + '.') + (j.warn ? ' ' + j.warn : '') }));
+      this.job = null;
+    }
+    const nT = this.trackFiles().length, radio = (val, label, dis) => h('label', { class: 'chk' + (dis ? ' dis' : '') }, h('input', { type: 'radio', name: 'oarea', checked: this.choice.area === val, disabled: dis, onchange: () => { this.choice.area = val; if (val === 'screen') this.bounds = map.getBounds(); this.showFrame(); this.render(); } }), label);
+    p.append(h('h3', { text: 'Area' }), radio('tracks', nT ? `Along the selected track${nT > 1 ? 's' : ''} (${nT}), about 1.2 km either side` : 'Along the selected tracks (select some in the library first)', !nT), radio('screen', 'The area on screen now (red frame)'));
+    if (this.choice.area === 'screen') p.append(h('button', { text: 'Use the map as it is now', onclick: () => { this.bounds = map.getBounds(); this.showFrame(); this.render(); } }));
+    p.append(h('h3', { text: 'Maps' }), ...Object.entries(this.MAPS).map(([id, m]) => h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: this.choice.bases.includes(id),
+      onchange: e => { this.choice.bases = e.target.checked ? [...new Set([...this.choice.bases, id])] : this.choice.bases.filter(x => x !== id); this.render(); } }), m.name)));
+    const lvl = h('select', { onchange: e => { this.choice.z = +e.target.value; this.render(); } }, this.LEVELS.map(l => h('option', { value: l.z, selected: l.z === this.choice.z, text: `${l.name} (${l.note})` })));
+    const nm = h('input', { type: 'text', value: this.choice.name, maxlength: 60, placeholder: this.choice.area === 'tracks' && nT ? (nT === 1 ? this.trackFiles()[0].name : viewerTitle(this.trackFiles())) : 'Map area ' + (this.areas.length + 1), oninput: e => { this.choice.name = e.target.value; } });
+    p.append(h('label', { class: 'fld' }, h('span', { text: 'Detail' }), lvl), h('label', { class: 'fld' }, h('span', { text: 'Name' }), nm));
+    const est = this.estimate(), tooBig = est.pieces > 150000 || est.bytes > 2e9, big = est.bytes > 5e8;
+    const free = this.used && this.used.quota ? this.used.quota - this.used.usage : null, noRoom = free != null && est.bytes > free * 0.9;
+    p.append(h('p', { class: tooBig || noRoom ? 'oerr' : big ? 'owarn' : 'osub', text: !this.choice.bases.length ? 'Pick at least one map.' : !est.pieces ? 'Nothing to save for this area.'
+      : `About ${est.pieces.toLocaleString()} map pieces, roughly ${this.mb(est.bytes)}.` + (tooBig ? ' That’s too much at once: zoom in, use less detail or save it in parts.' : noRoom ? ' There isn’t enough free space on this device for that.' : big ? ' That’s large: best on Wi-Fi.' : '') }));
+    p.append(h('button', { class: 'pri', text: 'Save for offline', disabled: !this.choice.bases.length || !est.pieces || tooBig || noRoom || !window.caches, onclick: () => this.run() }));
+    if (this.areas.length) {
+      p.append(h('h3', { text: 'Saved on this device' }));
+      for (const a of this.areas) p.append(h('div', { class: 'oarea' }, h('div', { style: 'flex:1;min-width:0' }, h('b', { text: a.name }),
+        h('div', { class: 'osub', text: a.bases.map(b => this.MAPS[b].name).join(' + ') + ' · ' + this.LEVELS.find(l => l.z === a.maxZ).name + ' · ' + this.mb(a.bytes) + ' · ' + new Date(a.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + (a.partial ? ' · incomplete' : '') })),
+        h('button', { text: 'Show', onclick: () => this.show(a) }), h('button', { text: 'Delete', onclick: () => this.remove(a) })));
+    }
+    if (this.used && this.used.quota) p.append(h('p', { class: 'osub', text: `This website uses ${this.mb(this.used.usage)} of the ${this.mb(this.used.quota)} the browser allows it here.` }));
+  }
+};
+// With no signal, use the saved pieces: zoom in on the most detailed saved level instead of showing grey squares.
+function offlineCap(b) {   // reads the saved list directly: setBase can run before OfflineMaps is set up
+  if (navigator.onLine) return 0; let a = []; try { a = JSON.parse(localStorage.getItem('gpxw-offline-areas') || '[]'); } catch { /* ignore */ }
+  return a.filter(x => x.bases.includes(b.id)).reduce((m, x) => Math.max(m, x.maxZ), 0);
+}
+function onNetChange() {
+  if (!S.set) return; setBase(S.set.base);
+  if (!navigator.onLine && OfflineMaps.areas.length) {
+    const b = S.set.base, alt = Object.keys(OfflineMaps.MAPS).find(id => OfflineMaps.maxZ(id));
+    if (!OfflineMaps.maxZ(b) && alt) toast('No signal. ' + OfflineMaps.MAPS[alt].name + ' is saved for offline use.', { label: 'Switch to it', fn: () => { setBase(alt); renderLayersPanel(); } });
+    else toast('No signal: showing your saved offline maps.');
+  }
+}
+addEventListener('online', onNetChange); addEventListener('offline', onNetChange);
 function earthHelp(file, blocked) {
   const p = $('earthp'); p.textContent = ''; ['sharep', 'layers', 'syncp', 'garminp'].forEach(id => { $(id).hidden = true; }); p.hidden = false;
   p.append(h('h2', {}, h('span', { class: 'ttl', text: 'Open in Google Earth' }), h('button', { text: 'Close', onclick: () => { p.hidden = true; } })),
