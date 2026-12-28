@@ -283,8 +283,17 @@ html.guest #btnSync { border-color: #ffd400; }
 
 /* Profile */
 #prof { grid-area: prof; background: var(--panel); border-top: 1px solid var(--line); min-width: 0; }
-#prof.closed { border-top: 0; }
-#prof.closed #chartwrap, #prof.empty #chartwrap { display: none; }   /* nothing selected: one line, the map gets the room */
+/* Profile hidden, or nothing selected: no bar at all, the map runs to the bottom edge (v16.1).
+   --sab keeps the buttons at the bottom of the map clear of the iPhone/iPad home bar while the profile isn't there to do it. */
+:root { --sab: 0px; }
+html.noprof { --sab: env(safe-area-inset-bottom, 0px); }
+html.noprof.vshort { --sab: 0px; }
+html.noprof #prof { display: none; }
+html.noprof #map .leaflet-bottom { bottom: var(--sab); }
+#profTab.shut { bottom: calc(24px + var(--sab)); border-bottom: 1px solid var(--line); border-radius: 99px; padding: 4px 14px; max-width: calc(100% - 16px); }
+html.noprof #toast { bottom: calc(60px + var(--sab)); }
+#profTab .pst { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+#profTab .pst b { color: var(--ink); font-weight: 600; }
 #stats { display: flex; gap: 16px; padding: 5px 10px; overflow-x: auto; align-items: baseline; font-variant-numeric: tabular-nums; }
 #stats .st { white-space: nowrap; }
 #stats .st span { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-right: 5px; }
@@ -380,11 +389,16 @@ html.guest #btnSync { border-color: #ffd400; }
   #rail { left: 0; right: 0; top: auto; bottom: 0; flex-direction: row; gap: 4px; padding: 5px 6px; overflow-x: auto; overflow-y: hidden; pointer-events: auto; background: var(--panel); border-top: 1px solid var(--line); scroll-snap-type: x proximity; }
   #rail button { width: 60px; min-height: 48px; box-shadow: none; border-color: var(--line); scroll-snap-align: start; }
   #rail .sep { width: 1px; height: auto; margin: 4px 2px; background: var(--line); }
-  #map .leaflet-bottom { bottom: 60px; }
+  #map .leaflet-bottom, html.noprof #map .leaflet-bottom { bottom: calc(60px + var(--sab)); }
+  html.noprof #rail { padding-bottom: calc(5px + var(--sab)); }
   #map .leaflet-control-zoom { display: none; }   /* pinch to zoom instead */
   #map .leaflet-control-attribution { font-size: 9px; max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #profTab { bottom: 60px; left: 8px; transform: none; }
+  #profTab.shut { bottom: calc(84px + var(--sab)); }
+  #profTab.shut .lbl { display: none; }   /* room for the numbers beside the map scale */
   #toast { bottom: 96px; }
+  html.noprof #toast { bottom: calc(124px + var(--sab)); }
+  html.noprof #status { bottom: calc(92px + var(--sab)) !important; }
   #mapwrap:has(#panel:not([hidden]), #layers:not([hidden]), #syncp:not([hidden]), #sharep:not([hidden]), #garminp:not([hidden]), #earthp:not([hidden]), #offlinep:not([hidden])) #toast { bottom: auto; top: 10px; } #status { bottom: 92px; right: 8px; }
   /* Panels slide up from the bottom, full width */
   #panel, #layers, #syncp, #sharep, #garminp, #earthp, #offlinep { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; border-radius: 14px 14px 0 0; border-bottom: 0; }
@@ -392,6 +406,7 @@ html.guest #btnSync { border-color: #ffd400; }
   #panel::before, #layers::before, #syncp::before, #sharep::before, #garminp::before, #earthp::before, #offlinep::before, #ctl3d::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 2px; }
   #expmenu { left: 8px !important; right: 8px; width: auto; }
   #ctl3d { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 46%; border-radius: 14px 14px 0 0; border-bottom: 0; }
+  html.noprof :is(#panel, #layers, #syncp, #sharep, #garminp, #earthp, #offlinep, #ctl3d) { padding-bottom: calc(12px + var(--sab)); }
   /* Profile: smaller numbers and chart, clear of the iPhone home bar */
   #prof { padding-bottom: env(safe-area-inset-bottom); }
   html.vshort #prof { padding-bottom: 0; }
@@ -399,10 +414,9 @@ html.guest #btnSync { border-color: #ffd400; }
   #stats .st b { font-size: 1rem; }
   #stats .ttl { max-width: 120px; }
   #chartwrap { height: 82px; }
-  #stats .st.hint { white-space: normal; font-size: .85rem; color: var(--muted); }
 }
 @media (max-width: 370px) { #top, #top .grp { gap: 4px; } #top button { min-width: 34px; height: 36px; padding: 0 6px; } #search input { height: 36px; } }
-@media (max-height: 500px) and (pointer: coarse) { #chartwrap { display: none; } #profTab { display: none; } #panel { max-height: 70%; } #rail button { min-height: 42px; } }
+@media (max-height: 500px) and (pointer: coarse) { #chartwrap { display: none; } #panel { max-height: 70%; } #rail button { min-height: 42px; } }
 
 </style>
 </head>
@@ -410,7 +424,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <div id="app">
   <header id="top">
     <button id="sideToggle" title="Show or hide the track library">Library</button>
-    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 16, built 27 Dec 2026">v16</small></h1>
+    <h1 aria-label="GPX Workshop"><span class="gp">GP</span><svg class="xmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 6.0 L28.0 26.0 L40.0 44.0 L62.0 58.0 L70.0 76.0 L94.0 94.0" fill="none" stroke="#45c4d0" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="currentColor" stroke-width="32.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.0 94.0 L26.0 70.0 L44.0 62.0 L52.0 42.0 L74.0 32.0 L94.0 6.0" fill="none" stroke="#c86bff" stroke-width="17.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.0" cy="94.0" r="11.0" fill="#4cc283" stroke="currentColor" stroke-width="5.0"/><circle cx="94.0" cy="6.0" r="11.0" fill="#ff4d6d" stroke="currentColor" stroke-width="5.0"/></svg> <span>Workshop</span> <small id="ver" title="Version 16.1, built 28 Dec 2026">v16.1</small></h1>
     <button id="guestBadge" class="guestbadge" title="You are using the app as a guest" hidden>Guest</button>
     <div class="grp">
       <button id="btnNew" title="Start a new empty route">New</button>
@@ -453,7 +467,7 @@ html.guest #btnSync { border-color: #ffd400; }
     <div id="list"></div>
     <div class="ft">
       <span id="storeNote">Tracks are saved in this browser on this device.</span>
-      <span id="verNote">GPX Workshop version 16 · 27 Dec 2026</span>
+      <span id="verNote">GPX Workshop version 16.1 · 28 Dec 2026</span>
       <button id="btnSync" title="Keep your tracks in a private GitHub repository">Cloud sync</button>
       <button id="btnTrash" title="Tracks you deleted in the last 90 days">Recently deleted</button>
       <div class="row">
@@ -504,7 +518,7 @@ html.guest #btnSync { border-color: #ffd400; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 'use strict';
-const APP_VERSION = '16';
+const APP_VERSION = '16.1';
 // ============================================================================
 // GPX Workshop — core: helpers, state, geometry, GPX read/write, storage, zip
 // A point is [lat, lon, ele|null, timeMs|null].
@@ -1337,8 +1351,7 @@ function renderProfile() {
     if (ele) box.append(item('Climb', Math.round(asc) + ' m'), item('Descent', Math.round(desc) + ' m'), item('High', Math.round(hi) + ' m'), item('Low', Math.round(lo) + ' m'));
     box.append(item('Points', n.toLocaleString()));
   }
-  $('prof').classList.toggle('empty', !f);
-  if (!f) { if (!sel.length) box.append(h('span', { class: 'st hint', text: 'Select a track to see its distance, climb and elevation profile.' })); drawChart(null); msg.hidden = true; return; }
+  if (!f) { drawChart(null); msg.hidden = true; return; }
   const st = stats(f);
   if (sel.length <= 1) {
     box.append(h('span', { class: 'ttl', text: f.name }), item('Distance', fmtDist(st.total)));
@@ -1588,11 +1601,19 @@ function setTheme(t) { S.set.theme = t === 'light' ? 'light' : 'dark'; document.
 // ---- Edge tabs: click to hide or show the library and the elevation profile
 function updateTabs() {
   const sideOpen = !$('side').classList.contains('closed'), profOpen = S.set.profOpen !== false;
-  $('prof').classList.toggle('closed', !profOpen);
+  const sel = selFiles();
+  document.documentElement.classList.toggle('noprof', !profOpen || !sel.length);   // no bar when it's hidden or there is nothing to show
   const st = $('sideTab'), pt = $('profTab');
   st.textContent = ''; st.append(h('span', { class: 'chev', text: sideOpen ? '‹' : '›' }), sideOpen ? '' : h('span', { class: 'lbl', text: 'Library' }));
   st.classList.toggle('shut', !sideOpen); st.setAttribute('aria-expanded', sideOpen);
   pt.textContent = ''; pt.append(h('span', { class: 'chev', text: profOpen ? '▾' : '▴' }), h('span', { class: 'lbl', text: 'Profile' }));
+  pt.hidden = !sel.length;
+  if (!profOpen && sel.length) {   // hidden: the main numbers stay on the button
+    let dist = 0, asc = 0, n = 0, ele = false;
+    for (const f of sel) { const s = stats(f); dist += s.total; n += s.n; if (s.hasEle) { asc += s.asc; ele = true; } }
+    const num = (v, k) => h('span', { class: 'pst' }, h('b', { text: v }), k ? ' ' + k : '');
+    pt.append(num(fmtDist(dist)), ele ? num(Math.round(asc) + ' m', 'climb') : '', num(n.toLocaleString(), 'pts'));
+  }
   pt.classList.toggle('shut', !profOpen); pt.setAttribute('aria-expanded', profOpen);
 }
 function toggleSide(open) {
